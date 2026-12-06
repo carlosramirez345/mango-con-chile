@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Página no encontrada | Mango con Chile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 15% 20%, rgba(255, 209, 102, 0.3), transparent 45%),
+                  radial-gradient(circle at 85% 80%, rgba(114, 9, 183, 0.14), transparent 45%),
+                  #FBF8F3;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      color: #1F1F24;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 32px;
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px -16px rgba(114, 9, 183, 0.16);
+    }
+    .badge {
+      display: inline-block;
+      background: #FDECEF;
+      color: #E63946;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 88px;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(90deg, #FF9E00, #E63946, #7209B7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    h1 { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+    p { font-size: 14.5px; color: #4E4E5A; line-height: 1.6; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    a {
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      transition: transform 0.2s;
+    }
+    a:hover { transform: translateY(-2px); }
+    .btn-primary { background: #7209B7; color: #FFFFFF; }
+    .btn-mango { background: #FF9E00; color: #1F1F24; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Error 404 · Ruta no encontrada</span>
+    <div class="num">404</div>
+    <h1>Esta página no existe en Mango con Chile</h1>
+    <p>El enlace que abriste puede estar roto o desactualizado. Regresa a la página principal o consulta el avance de tu proyecto en nuestro portal.</p>
+    <div class="actions">
+      <a href="/" class="btn-primary">Volver al Inicio</a>
+      <a href="/#portal" class="btn-mango">Ir a Mi Proyecto</a>
+    </div>
+  </main>
+</body>
+</html>
