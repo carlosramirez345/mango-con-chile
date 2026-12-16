@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mango con Chile | Desarrollo Web, Branding y Marketing en Puebla</title>
+  <meta name="description" content="Agencia de desarrollo web a medida, sistemas en la nube, branding creativo y academia de código en Puebla y Cholula. Cotiza tu proyecto con Mango con Chile." />
+  <link rel="canonical" href="https://mango-con-chile-sitio-web-oficial.vercel.app/" />
+
+  <!-- Open Graph (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:site_name" content="Mango con Chile" />
+  <meta property="og:title" content="Mango con Chile | Desarrollo Web, Branding y Marketing en Puebla" />
+  <meta property="og:description" content="Desarrollo web a medida, sistemas en la nube, branding creativo y academia tech en Puebla y Cholula." />
+  <meta property="og:url" content="https://mango-con-chile-sitio-web-oficial.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+
+  <!-- Datos estructurados (WebSite + Agencia Local de Área de Servicio) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Mango con Chile",
+        "alternateName": ["Mango con Chile Agencia", "Somos Mango con Chile"],
+        "url": "https://mango-con-chile-sitio-web-oficial.vercel.app/"
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "Mango con Chile",
+        "url": "https://mango-con-chile-sitio-web-oficial.vercel.app/",
+        "telephone": "+52-55-4645-9918",
+        "description": "Agencia de Innovación y Tecnología en Puebla y Cholula. Desarrollo web a medida, sistemas en la nube, branding creativo y academia de código y robótica.",
+        "areaServed": [
+          { "@type": "City", "name": "Puebla" },
+          { "@type": "City", "name": "San Andrés Cholula" },
+          { "@type": "City", "name": "San Pedro Cholula" }
+        ],
+        "sameAs": [
+          "https://instagram.com/somosmangoconchile"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon SVG inline del Monograma Circular MC -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='mcGradFav' x1='12' y1='12' x2='88' y2='88' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF9E00'/%3E%3Cstop offset='50%25' stop-color='%23E63946'/%3E%3Cstop offset='100%25' stop-color='%237209B7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='44' fill='%23FFFFFF' stroke='url(%23mcGradFav)' stroke-width='6'/%3E%3Cpath d='M20 67V34.5C20 32.8 22 31.8 23.4 32.9L35.8 43.2L48.2 32.9C49.6 31.8 51.6 32.8 51.6 34.5V67H44.2V45.8L35.8 52.6L27.4 45.8V67H20Z' fill='%23FF9E00'/%3E%3Cpath d='M78 43.2C75.6 40.3 72.5 38.8 68.8 38.8C62.8 38.8 58.6 43.3 58.6 50C58.6 56.7 62.8 61.2 68.8 61.2C72.5 61.2 75.6 59.7 78 56.8L82.6 61.4C79.1 65.7 74.3 68 68.4 68C58.3 68 51.1 60.8 51.1 50C51.1 39.2 58.3 32 68.4 32C74.3 32 79.1 34.3 82.6 38.6L78 43.2Z' fill='%237209B7'/%3E%3Cpath d='M76.5 42.5C77.6 39.2 79.9 37.2 82.8 36.8' stroke='%231B8A4B' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M74.2 43.8C75.8 42.3 78.4 42.5 79.6 44.3C78.2 50.8 73.2 57.6 64.5 58.2C63.6 58.3 63.3 57.2 64.1 56.6C68.6 53.5 72.1 49.1 74.2 43.8Z' fill='%23E63946'/%3E%3C/svg%3E" />
+
+  <!-- Tipografías Google Fonts: Outfit (geométrica audaz) + Plus Jakarta Sans (texto limpio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="google-site-verification" content="FWT7Ai18OtkN0akVWpGULkZRYe2aJ2gxGBCkmIDdZyA" />
+
+  <!-- Firebase Compat SDK v10.12.2 -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FBF8F3',
+            mango: '#FF9E00',
+            'mango-soft': '#FFF4E0',
+            chile: '#E63946',
+            'chile-soft': '#FDECEF',
+            dorado: '#FFD166',
+            'dorado-soft': '#FFF8DC',
+            morado: '#7209B7',
+            'morado-soft': '#F5ECFC',
+            carbon: '#1F1F24',
+            tinta: '#4E4E5A',
+            hoja: '#1B8A4B'
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          boxShadow: {
+            'glass': '0 14px 38px -14px rgba(114, 9, 183, 0.10), 0 6px 18px -10px rgba(255, 158, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92)',
+            'glass-hover': '0 22px 48px -14px rgba(114, 9, 183, 0.15), 0 10px 24px -12px rgba(230, 57, 70, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1)',
+            'mango': '0 12px 28px -10px rgba(255, 158, 0, 0.45)',
+            'morado': '0 12px 28px -10px rgba(114, 9, 183, 0.40)',
+            'chile': '0 12px 28px -10px rgba(230, 57, 70, 0.36)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-dorado/60 selection:text-carbon">
+
+  <!-- =========================================================
+       NAVBAR FLOTANTE LIQUID GLASS + MONOGRAMA MC
+  ========================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-3.5">
+    <nav class="max-w-6xl mx-auto glass-nav rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4" aria-label="Navegación principal">
+      <!-- Marca izquierda -->
+      <a href="#inicio" data-route="inicio" class="flex items-center gap-3 group focus:outline-none">
+        <svg class="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo circular MC">
+          <defs>
+            <linearGradient id="mcRingNav" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF9E00" />
+              <stop offset="50%" stop-color="#E63946" />
+              <stop offset="100%" stop-color="#7209B7" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="url(#mcRingNav)" stroke-width="6" />
+          <!-- M en Naranja Mango -->
+          <path d="M20 67V34.5C20 32.8 22 31.8 23.4 32.9L35.8 43.2L48.2 32.9C49.6 31.8 51.6 32.8 51.6 34.5V67H44.2V45.8L35.8 52.6L27.4 45.8V67H20Z" fill="#FF9E00" />
+          <!-- C en Morado Vibrante -->
+          <path d="M78 43.2C75.6 40.3 72.5 38.8 68.8 38.8C62.8 38.8 58.6 43.3 58.6 50C58.6 56.7 62.8 61.2 68.8 61.2C72.5 61.2 75.6 59.7 78 56.8L82.6 61.4C79.1 65.7 74.3 68 68.4 68C58.3 68 51.1 60.8 51.1 50C51.1 39.2 58.3 32 68.4 32C74.3 32 79.1 34.3 82.6 38.6L78 43.2Z" fill="#7209B7" />
+          <!-- Chile rojo integrado dentro de la C -->
+          <path d="M76.5 42.5C77.6 39.2 79.9 37.2 82.8 36.8" stroke="#1B8A4B" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M74.2 43.8C75.8 42.3 78.4 42.5 79.6 44.3C78.2 50.8 73.2 57.6 64.5 58.2C63.6 58.3 63.3 57.2 64.1 56.6C68.6 53.5 72.1 49.1 74.2 43.8Z" fill="#E63946" />
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-sm sm:text-base text-carbon leading-tight">Mango con Chile</span>
+          <span class="text-[11px] font-medium text-tinta hidden sm:block">Innovación y Tecnología</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <a href="#inicio" data-route="inicio" class="nav-link py-1">Inicio</a>
+        <a href="#servicios" data-route="servicios" class="nav-link py-1">Servicios</a>
+        <a href="#portafolio" data-route="portafolio" class="nav-link py-1">Portafolio</a>
+        <a href="#academia" data-route="academia" class="nav-link py-1">Academia</a>
+        <a href="#contacto" data-route="contacto" class="nav-link py-1">Contacto</a>
+      </div>
+
+      <!-- CTA + Botón Mi Proyecto + Botón Menú Móvil -->
+      <div class="flex items-center gap-2">
+        <a
+          href="#portal"
+          data-route="portal"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-mango-soft hover:bg-mango/25 border border-mango/35 text-carbon font-display font-bold text-xs sm:text-sm transition-all"
+        >
+          <span class="w-2 h-2 rounded-full bg-mango"></span>
+          <span>Mi Proyecto</span>
+        </a>
+
+        <a
+          href="#contacto"
+          data-route="contacto"
+          class="btn-morado hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm shadow-morado"
+        >
+          <span>Cotizar proyecto</span>
+          <svg class="w-3.5 h-3.5 text-dorado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <button
+          id="openDrawerBtn"
+          type="button"
+          class="md:hidden w-10 h-10 rounded-full bg-white/90 border border-carbon/10 flex items-center justify-center text-carbon hover:bg-mango-soft transition-colors"
+          aria-label="Abrir menú"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Menú Drawer Móvil en Glassmorphism -->
+  <div id="mobileDrawer" class="drawer-closed fixed inset-0 z-50 bg-carbon/30 backdrop-blur-sm md:hidden">
+    <div id="mobileDrawerPanel" class="ml-auto w-[82%] max-w-xs h-full glass-modal p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-carbon/10">
+          <span class="font-display font-extrabold text-base text-carbon">Mango con Chile</span>
+          <button id="closeDrawerBtn" type="button" class="w-9 h-9 rounded-full bg-mango-soft text-carbon flex items-center justify-center" aria-label="Cerrar menú">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 flex flex-col gap-2" aria-label="Navegación móvil">
+          <a href="#inicio" data-route="inicio" class="mobile-nav-link px-4 py-3 rounded-2xl font-display font-bold text-base text-tinta hover:bg-mango-soft hover:text-carbon transition-colors">Inicio</a>
+          <a href="#servicios" data-route="servicios" class="mobile-nav-link px-4 py-3 rounded-2xl font-display font-bold text-base text-tinta hover:bg-mango-soft hover:text-carbon transition-colors">Servicios</a>
+          <a href="#portafolio" data-route="portafolio" class="mobile-nav-link px-4 py-3 rounded-2xl font-display font-bold text-base text-tinta hover:bg-mango-soft hover:text-carbon transition-colors">Portafolio</a>
+          <a href="#academia" data-route="academia" class="mobile-nav-link px-4 py-3 rounded-2xl font-display font-bold text-base text-tinta hover:bg-mango-soft hover:text-carbon transition-colors">Academia</a>
+          <a href="#contacto" data-route="contacto" class="mobile-nav-link px-4 py-3 rounded-2xl font-display font-bold text-base text-tinta hover:bg-mango-soft hover:text-carbon transition-colors">Contacto</a>
+          <a href="#portal" data-route="portal" class="mobile-nav-link px-4 py-3 rounded-2xl font-display font-bold text-base text-morado bg-morado-soft/70 hover:bg-morado-soft transition-colors flex items-center justify-between">
+            <span>Mi Proyecto</span>
+            <span class="w-2 h-2 rounded-full bg-mango"></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-carbon/10 space-y-3">
+        <a href="#contacto" data-route="contacto" class="btn-mango w-full inline-flex items-center justify-center px-5 py-3.5 rounded-full font-display font-bold text-sm shadow-mango">
+          Cotizar proyecto
+        </a>
+        <p class="text-xs text-center text-tinta">Puebla y Cholula, México</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONTENEDOR PRINCIPAL DE LAS 5 VISTAS SPA
+  ========================================================== -->
+  <main class="flex-1 pt-24 sm:pt-28">
+
+    <!-- =======================================================
+         VISTA 1: INICIO (#inicio)
+    ======================================================== -->
+    <section id="view-inicio" class="page-view is-active" aria-labelledby="hero-headline">
+      <!-- Hero luminoso y alegre con orbes mesh suaves -->
+      <div class="relative overflow-hidden">
+        <!-- Orbes de malla suave (18%-22% opacidad, blur alto) -->
+        <div class="mesh-orb w-[420px] h-[420px] bg-dorado/25 -top-24 -left-24"></div>
+        <div class="mesh-orb w-[380px] h-[380px] bg-mango/20 top-12 right-[6%]" style="animation-delay: -4s;"></div>
+        <div class="mesh-orb w-[340px] h-[340px] bg-morado/16 bottom-0 right-[26%]" style="animation-delay: -8s;"></div>
+        <div class="mesh-orb w-[300px] h-[300px] bg-chile/16 bottom-10 left-[22%]" style="animation-delay: -2s;"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-16 sm:pb-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Columna Izquierda: Copy creativo -->
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card mb-6">
+                <span class="flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-mango"></span>
+                  <span class="w-2 h-2 rounded-full bg-chile"></span>
+                  <span class="w-2 h-2 rounded-full bg-morado"></span>
+                </span>
+                <span class="text-xs font-bold uppercase tracking-[0.14em] text-carbon">
+                  Agencia de Innovación y Tecnología · Puebla
+                </span>
+              </div>
+
+              <h1 id="hero-headline" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.7rem] text-carbon leading-[1.05] mb-6">
+                Ideas con <span class="text-transparent bg-clip-text bg-gradient-to-r from-mango via-chile to-morado">chispa creativa</span> y tecnología hecha a tu medida.
+              </h1>
+
+              <p class="text-base sm:text-lg text-tinta leading-relaxed max-w-xl mb-8">
+                En <strong class="text-carbon font-semibold">Mango con Chile</strong> combinamos el lado amable del buen diseño con el toque picante del desarrollo web, los sistemas en la nube y la formación tecnológica.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <a
+                  href="#contacto"
+                  data-route="contacto"
+                  class="btn-mango inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full font-display font-bold text-sm sm:text-base shadow-mango"
+                >
+                  <span>Cotizar proyecto</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+
+                <a
+                  href="#portafolio"
+                  data-route="portafolio"
+                  class="glass-card hover:bg-white inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full font-display font-bold text-sm sm:text-base text-carbon transition-all"
+                >
+                  <span>Ver portafolio</span>
+                  <svg class="w-4 h-4 text-morado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Tarjeta Glassmorphism Interactiva ("Lo dulce + Lo picante" + Logotipo SVG) -->
+            <div class="lg:col-span-5">
+              <div class="glass-card rounded-[2rem] p-6 sm:p-7 relative overflow-hidden">
+                <!-- Barra superior con acentos de marca -->
+                <div class="flex items-center justify-between mb-5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-mango"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-chile"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-dorado"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-morado"></span>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-mango-soft text-carbon text-[11px] font-bold tracking-wide">
+                    Identidad Oficial
+                  </span>
+                </div>
+
+                <!-- Marco blanco limpio para el Logotipo Principal en SVG -->
+                <div class="bg-white/95 rounded-3xl p-6 sm:p-7 border border-carbon/5 shadow-sm mb-5">
+                  <svg viewBox="0 0 640 276" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo principal Mango con Chile">
+                    <!-- MANGO en #FF9E00 -->
+                    <text x="320" y="120" text-anchor="middle" fill="#FF9E00" font-family="'Outfit', sans-serif" font-weight="800" font-size="134" letter-spacing="2">MANGO</text>
+                    <!-- CON en #7209B7 con barra subrayada -->
+                    <text x="104" y="200" text-anchor="middle" fill="#7209B7" font-family="'Outfit', sans-serif" font-weight="800" font-size="54" letter-spacing="1.5">CON</text>
+                    <rect x="42" y="214" width="124" height="10" rx="5" fill="#7209B7" />
+                    <!-- CH en #E63946 -->
+                    <text x="274" y="236" text-anchor="middle" fill="#E63946" font-family="'Outfit', sans-serif" font-weight="800" font-size="118" letter-spacing="2">CH</text>
+                    <!-- I estilizada como chile rojo con tallo verde -->
+                    <g transform="translate(362, 122)">
+                      <path d="M27 24C30 13 38 6 47 4C48.4 3.7 49.8 5 49.2 6.4C46 13.2 38.5 17 34 25.8" fill="#1B8A4B" />
+                      <path d="M26 25C28 15 35 8 45.5 5.5" stroke="#1B8A4B" stroke-width="4.2" stroke-linecap="round" />
+                      <path d="M16.5 30C21.5 23.5 32.5 23.5 38.5 30C34.5 34 20.5 34 16.5 30Z" fill="#1B8A4B" />
+                      <path d="M17.5 30C11.5 45 11.5 70 19.5 94C25 110 33.5 123 45 133C46.6 134.4 48.8 132.5 47.8 130.6C41.2 117.5 37 102.5 37.5 83C38 63 42.8 44 38 30C33 26.2 22.5 26.2 17.5 30Z" fill="#E63946" />
+                      <path d="M23 42C20 54 20.5 71 25 87" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3.2" stroke-linecap="round" />
+                    </g>
+                    <!-- LE en #E63946 -->
+                    <text x="502" y="236" text-anchor="middle" fill="#E63946" font-family="'Outfit', sans-serif" font-weight="800" font-size="118" letter-spacing="2">LE</text>
+                  </svg>
+                </div>
+
+                <!-- Switch interactivo: Lo dulce / Lo picante -->
+                <div class="bg-white/80 rounded-2xl p-2 border border-carbon/5">
+                  <div class="grid grid-cols-2 gap-1.5 mb-3" role="tablist" aria-label="Esencia Mango con Chile">
+                    <button
+                      type="button"
+                      id="tabDulce"
+                      class="essence-tab px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-mango text-carbon transition-all"
+                    >
+                      Lo dulce
+                    </button>
+                    <button
+                      type="button"
+                      id="tabPicante"
+                      class="essence-tab px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm text-tinta hover:text-carbon transition-all"
+                    >
+                      Lo picante
+                    </button>
+                  </div>
+                  <div id="essenceCopy" class="px-2.5 pb-1.5 text-xs sm:text-sm text-tinta leading-relaxed">
+                    <strong class="text-carbon">Cercanía y diseño claro:</strong> procesos transparentes, trato humano e interfaces limpias que se disfrutan desde el primer clic.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cinta Cinética Colorida (Marquee) -->
+      <div class="py-4 bg-gradient-to-r from-mango-soft via-dorado-soft to-morado-soft border-y border-mango/20 marquee-wrap">
+        <div class="marquee-track items-center gap-8 font-display font-bold text-sm sm:text-base tracking-wide text-carbon">
+          <!-- Set 1 -->
+          <span class="flex items-center gap-8 pr-8">
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-mango"></span>Desarrollo Web</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-morado"></span>Branding</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-chile"></span>Sistemas a Medida</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-dorado"></span>Marketing Creativo</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-morado"></span>Academia Tech</span>
+          </span>
+          <!-- Set 2 (loop infinito sin cortes) -->
+          <span class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-mango"></span>Desarrollo Web</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-morado"></span>Branding</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-chile"></span>Sistemas a Medida</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-dorado"></span>Marketing Creativo</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-morado"></span>Academia Tech</span>
+          </span>
+          <!-- Set 3 -->
+          <span class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-mango"></span>Desarrollo Web</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-morado"></span>Branding</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-chile"></span>Sistemas a Medida</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-dorado"></span>Marketing Creativo</span>
+            <span class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-morado"></span>Academia Tech</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Resumen de los 3 Pilares con Tintes Alegres -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-mango-soft text-carbon text-xs font-bold uppercase tracking-[0.16em] mb-3">
+              Lo que hacemos
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-carbon">
+              Tres pilares llenos de creatividad y código
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-tinta max-w-md">
+            Todo bajo un mismo estudio, con cotizaciones personalizadas a la medida de tu proyecto.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pilar 1: Mango -->
+          <article class="card-lift rounded-3xl p-7 sm:p-8 bg-mango-soft/85 border border-mango/25 flex flex-col justify-between">
+            <div>
+              <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-mango text-carbon flex items-center justify-center mb-6 shadow-mango">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-carbon mb-3">Tecnología &amp; Web</h3>
+              <p class="text-sm text-tinta leading-relaxed mb-7">
+                Sitios web a medida, sistemas en la nube, portales administrativos y personalizadores interactivos que impulsan tus ventas.
+              </p>
+            </div>
+            <a href="#servicios" data-route="servicios" class="inline-flex items-center gap-2 font-display font-bold text-sm text-carbon hover:text-mango transition-colors">
+              <span>Explorar tecnología</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Pilar 2: Morado -->
+          <article class="card-lift rounded-3xl p-7 sm:p-8 bg-morado-soft/90 border border-morado/20 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-morado text-white flex items-center justify-center mb-6 shadow-morado">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-carbon mb-3">Creatividad &amp; Branding</h3>
+              <p class="text-sm text-tinta leading-relaxed mb-7">
+                Identidades visuales memorables, estrategia de contenido, campañas de lanzamiento e investigación de mercado aplicada.
+              </p>
+            </div>
+            <a href="#servicios" data-route="servicios" class="inline-flex items-center gap-2 font-display font-bold text-sm text-morado hover:text-carbon transition-colors">
+              <span>Explorar branding</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Pilar 3: Rojo Chile -->
+          <article class="card-lift rounded-3xl p-7 sm:p-8 bg-chile-soft/90 border border-chile/20 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-chile text-white flex items-center justify-center mb-6 shadow-chile">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-carbon mb-3">Academia Tech</h3>
+              <p class="text-sm text-tinta leading-relaxed mb-7">
+                Talleres sabatinos 80% prácticos de programación, robótica y videojuegos para niñas, niños y jóvenes con plataforma LMS propia.
+              </p>
+            </div>
+            <a href="#academia" data-route="academia" class="inline-flex items-center gap-2 font-display font-bold text-sm text-chile hover:text-carbon transition-colors">
+              <span>Conocer la academia</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <!-- 3 Proyectos Destacados con Portadas SVG Editoriales -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 sm:pb-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-morado-soft text-morado text-xs font-bold uppercase tracking-[0.16em] mb-3">
+              Portafolio
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-carbon">
+              Proyectos destacados
+            </h2>
+          </div>
+          <a href="#portafolio" data-route="portafolio" class="inline-flex items-center gap-2 font-display font-bold text-sm text-morado hover:text-chile transition-colors">
+            <span>Ver los 6 casos de estudio</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div id="featuredProjectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+
+      <!-- Banner Editorial Vibrante en Color Pleno (#7209B7 con acentos #FFD166 y #FF9E00) -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 sm:pb-24">
+        <div class="relative rounded-[2.25rem] bg-morado text-white p-8 sm:p-12 md:p-16 overflow-hidden shadow-morado">
+          <!-- Acentos geométricos decorativos -->
+          <div class="absolute -top-16 -right-12 w-56 h-56 rounded-full bg-mango/35 blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-20 left-10 w-60 h-60 rounded-full bg-chile/30 blur-2xl pointer-events-none"></div>
+          <svg class="absolute right-6 bottom-6 w-28 h-28 text-dorado/20 pointer-events-none hidden md:block" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="8" stroke-dasharray="16 12" />
+            <circle cx="60" cy="60" r="22" fill="currentColor" />
+          </svg>
+
+          <div class="relative z-10 max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-dorado text-xs font-bold uppercase tracking-[0.16em] mb-5">
+              Listos para crear contigo
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+              ¿Tienes una idea? Vamos a darle sabor y código.
+            </h2>
+            <p class="text-sm sm:text-base text-white/85 leading-relaxed mb-8 max-w-xl">
+              Arma tu cotización personalizada en menos de un minuto o escríbenos directo por WhatsApp para arrancar tu proyecto.
+            </p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a
+                href="#contacto"
+                data-route="contacto"
+                class="btn-mango inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full font-display font-bold text-sm sm:text-base shadow-mango"
+              >
+                <span>Ir al cotizador</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a
+                href="https://wa.me/525546459918?text=Hola%20Mango%20con%20Chile%2C%20tengo%20una%20idea%20y%20me%20gustar%C3%ADa%20cotizarla."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-display font-bold text-sm sm:text-base transition-colors"
+              >
+                <span>WhatsApp 55 4645 9918</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VISTA 2: SERVICIOS (#servicios)
+    ======================================================== -->
+    <section id="view-servicios" class="page-view" aria-labelledby="servicios-headline">
+      <div class="relative overflow-hidden">
+        <div class="mesh-orb w-[380px] h-[380px] bg-mango/20 -top-20 -right-20"></div>
+        <div class="mesh-orb w-[340px] h-[340px] bg-morado/16 top-16 -left-20" style="animation-delay: -5s;"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 sm:pb-24">
+          <!-- Cabecera -->
+          <div class="max-w-3xl mb-14">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-bold uppercase tracking-[0.16em] text-carbon mb-5">
+              <span class="w-2 h-2 rounded-full bg-mango"></span>
+              Servicios · Cotización a medida
+            </span>
+            <h1 id="servicios-headline" class="font-display font-extrabold text-4xl sm:text-5xl text-carbon leading-tight mb-4">
+              Tecnología con cerebro y creatividad con personalidad
+            </h1>
+            <p class="text-base sm:text-lg text-tinta leading-relaxed">
+              Cada proyecto se diseña desde cero. Todos nuestros servicios manejan <strong class="text-carbon font-semibold">cotización a medida</strong> para adaptarse exactamente a tus metas.
+            </p>
+          </div>
+
+          <!-- División 1: Tecnología & Desarrollo -->
+          <div class="mb-16">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+              <div class="flex items-center gap-3">
+                <span class="w-3.5 h-3.5 rounded-full bg-mango"></span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-carbon">Tecnología &amp; Desarrollo</h2>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-mango-soft text-carbon text-xs font-bold">Cotización a medida</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Card 1 -->
+              <article class="card-lift glass-card rounded-3xl p-7 flex flex-col justify-between border-t-4 border-t-mango">
+                <div>
+                  <div class="w-11 h-11 rounded-2xl bg-mango-soft text-mango flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                      <line x1="8" y1="21" x2="16" y2="21"></line>
+                      <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-carbon mb-2.5">Sitios web a medida</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-6">
+                    Páginas corporativas, portafolios y landing pages ultrarrápidas, responsivas y pensadas para convertir visitas en clientes.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-preselect-service="Sitio Web a Medida"
+                  class="preselect-btn btn-mango w-full py-3 px-4 rounded-full font-display font-bold text-xs sm:text-sm"
+                >
+                  Cotizar este servicio
+                </button>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="card-lift glass-card rounded-3xl p-7 flex flex-col justify-between border-t-4 border-t-dorado">
+                <div>
+                  <div class="w-11 h-11 rounded-2xl bg-dorado-soft text-carbon flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-carbon mb-2.5">Sistemas y portales en la nube</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-6">
+                    Plataformas con bases de datos en tiempo real, paneles administrativos, agendas, expedientes y control de usuarios.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-preselect-service="Sistema o Portal en la Nube"
+                  class="preselect-btn btn-mango w-full py-3 px-4 rounded-full font-display font-bold text-xs sm:text-sm"
+                >
+                  Cotizar este servicio
+                </button>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="card-lift glass-card rounded-3xl p-7 flex flex-col justify-between border-t-4 border-t-chile">
+                <div>
+                  <div class="w-11 h-11 rounded-2xl bg-chile-soft text-chile flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9" cy="21" r="1"></circle>
+                      <circle cx="20" cy="21" r="1"></circle>
+                      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-carbon mb-2.5">E-commerce y cotizadores interactivos</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-6">
+                    Catálogos digitales, personalizadores de productos en vivo y flujos de pedidos conectados directo a tu WhatsApp.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-preselect-service="E-commerce / Cotizador"
+                  class="preselect-btn btn-mango w-full py-3 px-4 rounded-full font-display font-bold text-xs sm:text-sm"
+                >
+                  Cotizar este servicio
+                </button>
+              </article>
+            </div>
+          </div>
+
+          <!-- División 2: Creatividad & Branding -->
+          <div class="mb-20">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+              <div class="flex items-center gap-3">
+                <span class="w-3.5 h-3.5 rounded-full bg-morado"></span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-carbon">Creatividad &amp; Branding</h2>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-morado-soft text-morado text-xs font-bold">Cotización a medida</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Card 4 -->
+              <article class="card-lift glass-card rounded-3xl p-7 flex flex-col justify-between border-t-4 border-t-morado">
+                <div>
+                  <div class="w-11 h-11 rounded-2xl bg-morado-soft text-morado flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-carbon mb-2.5">Identidad visual completa</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-6">
+                    Logotipos con carácter, paletas cromáticas, tipografías, isotipos y manuales de marca listos para brillar en cualquier formato.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-preselect-service="Identidad Visual / Branding"
+                  class="preselect-btn btn-morado w-full py-3 px-4 rounded-full font-display font-bold text-xs sm:text-sm"
+                >
+                  Cotizar este servicio
+                </button>
+              </article>
+
+              <!-- Card 5 -->
+              <article class="card-lift glass-card rounded-3xl p-7 flex flex-col justify-between border-t-4 border-t-chile">
+                <div>
+                  <div class="w-11 h-11 rounded-2xl bg-chile-soft text-chile flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-carbon mb-2.5">Estrategia de contenido y redes</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-6">
+                    Dirección creativa, investigación de mercado aplicada, líneas editoriales y piezas visuales coherentes para conectar con tu audiencia.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-preselect-service="Estrategia y Marketing"
+                  class="preselect-btn btn-morado w-full py-3 px-4 rounded-full font-display font-bold text-xs sm:text-sm"
+                >
+                  Cotizar este servicio
+                </button>
+              </article>
+
+              <!-- Card 6 -->
+              <article class="card-lift glass-card rounded-3xl p-7 flex flex-col justify-between border-t-4 border-t-mango">
+                <div>
+                  <div class="w-11 h-11 rounded-2xl bg-mango-soft text-mango flex items-center justify-center mb-5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-carbon mb-2.5">Campañas y lanzamientos</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-6">
+                    Micrositios de estreno, experiencias interactivas, Electronic Press Kits y anuncios creativos para presentar tu nueva etapa.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-preselect-service="Estrategia y Marketing"
+                  class="preselect-btn btn-morado w-full py-3 px-4 rounded-full font-display font-bold text-xs sm:text-sm"
+                >
+                  Cotizar este servicio
+                </button>
+              </article>
+            </div>
+          </div>
+
+          <!-- Proceso de Trabajo en 4 Pasos con los 4 Colores de la Marca -->
+          <div class="glass-card rounded-[2.25rem] p-8 sm:p-11">
+            <div class="mb-10">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-dorado-soft text-carbon text-xs font-bold uppercase tracking-[0.16em] mb-2.5">
+                Metodología
+              </span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-carbon">
+                Cómo hacemos que suceda en 4 pasos
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="bg-white/90 rounded-2xl p-6 border border-mango/20">
+                <div class="w-11 h-11 rounded-full bg-mango text-carbon font-display font-extrabold text-base flex items-center justify-center mb-4">
+                  01
+                </div>
+                <h3 class="font-display font-bold text-lg text-carbon mb-2">Descubrimiento</h3>
+                <p class="text-sm text-tinta leading-relaxed">
+                  Escuchamos tu historia, entendemos a tus clientes y definimos objetivos claros.
+                </p>
+              </div>
+
+              <div class="bg-white/90 rounded-2xl p-6 border border-chile/20">
+                <div class="w-11 h-11 rounded-full bg-chile text-white font-display font-extrabold text-base flex items-center justify-center mb-4">
+                  02
+                </div>
+                <h3 class="font-display font-bold text-lg text-carbon mb-2">Concepto y Diseño</h3>
+                <p class="text-sm text-tinta leading-relaxed">
+                  Creamos la dirección visual, prototipos y narrativa con identidad 100% propia.
+                </p>
+              </div>
+
+              <div class="bg-white/90 rounded-2xl p-6 border border-morado/20">
+                <div class="w-11 h-11 rounded-full bg-morado text-white font-display font-extrabold text-base flex items-center justify-center mb-4">
+                  03
+                </div>
+                <h3 class="font-display font-bold text-lg text-carbon mb-2">Desarrollo Ágil</h3>
+                <p class="text-sm text-tinta leading-relaxed">
+                  Programamos cada detalle, probamos en móvil y escritorio y pulimos la experiencia.
+                </p>
+              </div>
+
+              <div class="bg-white/90 rounded-2xl p-6 border border-dorado/45">
+                <div class="w-11 h-11 rounded-full bg-dorado text-carbon font-display font-extrabold text-base flex items-center justify-center mb-4">
+                  04
+                </div>
+                <h3 class="font-display font-bold text-lg text-carbon mb-2">Estreno y Evolución</h3>
+                <p class="text-sm text-tinta leading-relaxed">
+                  Lanzamos tu proyecto al mundo y seguimos contigo para medir y escalar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VISTA 3: PORTAFOLIO (#portafolio)
+    ======================================================== -->
+    <section id="view-portafolio" class="page-view" aria-labelledby="portafolio-headline">
+      <div class="relative overflow-hidden">
+        <div class="mesh-orb w-[380px] h-[380px] bg-chile/16 -top-20 left-[8%]"></div>
+        <div class="mesh-orb w-[360px] h-[360px] bg-dorado/24 top-10 right-[5%]" style="animation-delay: -6s;"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 sm:pb-24">
+          <div class="max-w-3xl mb-10">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-bold uppercase tracking-[0.16em] text-carbon mb-5">
+              <span class="w-2 h-2 rounded-full bg-chile"></span>
+              Casos de Estudio Reales
+            </span>
+            <h1 id="portafolio-headline" class="font-display font-extrabold text-4xl sm:text-5xl text-carbon leading-tight mb-4">
+              Proyectos con sabor técnico y resultados reales
+            </h1>
+            <p class="text-sm sm:text-base text-tinta leading-relaxed">
+              Por acuerdos de privacidad con nuestros clientes no publicamos enlaces externos directos. Haz clic en cualquier tarjeta para explorar el caso de estudio completo.
+            </p>
+          </div>
+
+          <!-- Filtros Interactivos Estilo Pill Colorido -->
+          <div class="flex flex-wrap items-center gap-2.5 mb-10" role="tablist" aria-label="Filtrar proyectos por categoría">
+            <button type="button" data-filter="Todos" class="filter-btn pill-chip is-selected px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 border border-carbon/10 text-carbon">
+              Todos
+            </button>
+            <button type="button" data-filter="Web & Sistemas" class="filter-btn pill-chip px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 border border-mango/30 text-carbon hover:bg-mango-soft">
+              Web &amp; Sistemas
+            </button>
+            <button type="button" data-filter="Branding & Marketing" class="filter-btn pill-chip px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 border border-morado/25 text-carbon hover:bg-morado-soft">
+              Branding &amp; Marketing
+            </button>
+            <button type="button" data-filter="Educación Tech" class="filter-btn pill-chip px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/85 border border-chile/25 text-carbon hover:bg-chile-soft">
+              Educación Tech
+            </button>
+          </div>
+
+          <!-- Grid de los 6 Proyectos Reales -->
+          <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VISTA 4: ACADEMIA (#academia)
+    ======================================================== -->
+    <section id="view-academia" class="page-view" aria-labelledby="academia-headline">
+      <div class="relative overflow-hidden">
+        <div class="mesh-orb w-[400px] h-[400px] bg-dorado/24 -top-20 right-[10%]"></div>
+        <div class="mesh-orb w-[340px] h-[340px] bg-chile/16 top-20 -left-16" style="animation-delay: -5s;"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 sm:pb-24">
+          <!-- Encabezado Academia -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+            <div class="lg:col-span-7">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-bold uppercase tracking-[0.16em] text-carbon mb-5">
+                <span class="w-2 h-2 rounded-full bg-chile"></span>
+                Academia Tech · Para familias y escuelas
+              </span>
+              <h1 id="academia-headline" class="font-display font-extrabold text-4xl sm:text-5xl text-carbon leading-tight mb-5">
+                Aprender tecnología creando, jugando y resolviendo retos
+              </h1>
+              <p class="text-base sm:text-lg text-tinta leading-relaxed mb-8">
+                Un espacio alegre, seguro y estructurado donde niñas, niños y jóvenes en Puebla pasan de usar pantallas a programar videojuegos, robótica y sus propios sitios web.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-3.5">
+                <a
+                  href="https://wa.me/525546459918?text=Hola%20Mango%20con%20Chile%2C%20me%20interesa%20pedir%20informes%20e%20inscripci%C3%B3n%20para%20la%20Academia%20Tech."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-chile inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full font-display font-bold text-sm sm:text-base shadow-chile"
+                >
+                  <span>Pedir informes por WhatsApp</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  data-preselect-service="Academia / Talleres"
+                  class="preselect-btn glass-card hover:bg-white inline-flex items-center justify-center px-7 py-4 rounded-full font-display font-bold text-sm sm:text-base text-carbon transition-all"
+                >
+                  Cotizar taller escolar
+                </button>
+              </div>
+            </div>
+
+            <!-- Tarjeta Metodología 80% Práctica / 20% Teórica -->
+            <div class="lg:col-span-5">
+              <div class="glass-card rounded-[2rem] p-7 sm:p-8 border-t-4 border-t-mango">
+                <span class="inline-block px-3 py-1 rounded-full bg-mango-soft text-carbon text-xs font-bold uppercase tracking-wider mb-3">
+                  Metodología Comprobada
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mb-3">
+                  80% Práctica · 20% Teoría
+                </h2>
+                <p class="text-sm text-tinta leading-relaxed mb-6">
+                  Nada de clases largas y aburridas. En cada sesión construyen proyectos tangibles desde el primer día con guía cercana.
+                </p>
+
+                <!-- Gráfico visual 80 / 20 -->
+                <div class="bg-white/90 rounded-2xl p-5 border border-carbon/5 space-y-4">
+                  <div class="w-full h-5 rounded-full bg-crema overflow-hidden flex p-1 border border-carbon/10">
+                    <div class="h-full w-[80%] rounded-l-full bg-gradient-to-r from-mango via-chile to-morado"></div>
+                    <div class="h-full w-[20%] rounded-r-full bg-dorado"></div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+                    <div class="flex items-center gap-2 text-carbon">
+                      <span class="w-3 h-3 rounded-full bg-chile shrink-0"></span>
+                      <span>80% Retos y proyectos</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-carbon justify-end">
+                      <span class="w-3 h-3 rounded-full bg-dorado shrink-0"></span>
+                      <span>20% Fundamentos</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Talleres Destacados -->
+          <div class="mb-12">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mb-7">
+              Programas y talleres destacados
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Taller 1: Aventuras en el Código +IDEA -->
+              <article class="card-lift rounded-3xl p-7 sm:p-8 bg-mango-soft/85 border border-mango/25 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-white text-carbon text-xs font-bold">Sábados · Edades 6+</span>
+                    <span class="px-3 py-1 rounded-full bg-mango text-carbon text-xs font-bold">Alianza +IDEA</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl text-carbon mb-2.5">Aventuras en el Código</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-5">
+                    Nuestro programa sabatino presencial en Puebla en alianza con +IDEA. Ideal para despertar el pensamiento lógico, la creatividad y el trabajo en equipo desde los 6 años.
+                  </p>
+                </div>
+                <span class="text-xs font-bold text-carbon/75">Inscripción personalizada vía WhatsApp</span>
+              </article>
+
+              <!-- Taller 2: Robótica y Programación por Bloques -->
+              <article class="card-lift rounded-3xl p-7 sm:p-8 bg-morado-soft/90 border border-morado/20 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-white text-morado text-xs font-bold">Scratch &amp; mBlock</span>
+                    <span class="px-3 py-1 rounded-full bg-morado text-white text-xs font-bold">Robótica</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl text-carbon mb-2.5">Robótica y Programación por Bloques</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-5">
+                    Aprenden secuencias, sensores, lógica y automatización mediante programación visual en Scratch y mBlock aplicada a retos reales de robótica.
+                  </p>
+                </div>
+                <span class="text-xs font-bold text-morado">Disponible para grupos y colegios</span>
+              </article>
+
+              <!-- Taller 3: Desarrollo de Videojuegos -->
+              <article class="card-lift rounded-3xl p-7 sm:p-8 bg-chile-soft/90 border border-chile/20 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-white text-chile text-xs font-bold">Diseño + Lógica</span>
+                    <span class="px-3 py-1 rounded-full bg-chile text-white text-xs font-bold">Creativo</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl text-carbon mb-2.5">Desarrollo de Videojuegos</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-5">
+                    Diseñan personajes, mecánicas, niveles y sistemas de puntuación para crear sus propios videojuegos jugables desde cero.
+                  </p>
+                </div>
+                <span class="text-xs font-bold text-chile">Proyecto final jugable en cada ciclo</span>
+              </article>
+
+              <!-- Taller 4: Creación Web para Jóvenes -->
+              <article class="card-lift rounded-3xl p-7 sm:p-8 bg-dorado-soft/95 border border-dorado/45 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-white text-carbon text-xs font-bold">HTML &amp; CSS</span>
+                    <span class="px-3 py-1 rounded-full bg-dorado text-carbon text-xs font-bold">Jóvenes</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl text-carbon mb-2.5">Creación Web para Jóvenes</h3>
+                  <p class="text-sm text-tinta leading-relaxed mb-5">
+                    Paso a paso hacia el código real: construyen su primera página web moderna con diseño responsivo y buenas prácticas digitales.
+                  </p>
+                </div>
+                <span class="text-xs font-bold text-carbon/75">Ideal para secundaria y preparatoria</span>
+              </article>
+            </div>
+          </div>
+
+          <!-- Destacado Plataforma LMS Gamificada Propia -->
+          <div class="relative rounded-[2.25rem] bg-mango text-carbon p-8 sm:p-11 overflow-hidden shadow-mango">
+            <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-dorado/60 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-carbon text-dorado text-xs font-bold uppercase tracking-[0.16em] mb-4">
+                  Plataforma LMS Propia
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mb-3">
+                  Aprendizaje respaldado por nuestra plataforma gamificada
+                </h2>
+                <p class="text-sm sm:text-base text-carbon/85 leading-relaxed mb-5">
+                  Cada alumno cuenta con seguimiento claro de su progreso, desbloqueo de insignias por logros y una interfaz accesible diseñada especialmente para motivar su constancia y cuidar su privacidad.
+                </p>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/85 text-carbon text-xs font-bold">Seguimiento de progreso</span>
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/85 text-carbon text-xs font-bold">Insignias y logros</span>
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/85 text-carbon text-xs font-bold">Diseño accesible</span>
+                </div>
+              </div>
+              <div class="lg:col-span-4 flex lg:justify-end">
+                <a
+                  href="https://wa.me/525546459918?text=Hola%20Mango%20con%20Chile%2C%20quiero%20informes%20e%20inscripci%C3%B3n%20para%20la%20Academia%20Tech."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-morado w-full lg:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-display font-bold text-sm shadow-morado"
+                >
+                  <span>Inscripción personalizada</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VISTA 5: CONTACTO & COTIZADOR INTERACTIVO (#contacto)
+    ======================================================== -->
+    <section id="view-contacto" class="page-view" aria-labelledby="contacto-headline">
+      <div class="relative overflow-hidden">
+        <div class="mesh-orb w-[380px] h-[380px] bg-morado/16 -top-20 -left-16"></div>
+        <div class="mesh-orb w-[380px] h-[380px] bg-mango/20 top-12 -right-20" style="animation-delay: -4s;"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 sm:pb-24">
+          <div class="max-w-3xl mb-12">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-bold uppercase tracking-[0.16em] text-carbon mb-5">
+              <span class="w-2 h-2 rounded-full bg-morado"></span>
+              Contacto Directo
+            </span>
+            <h1 id="contacto-headline" class="font-display font-extrabold text-4xl sm:text-5xl text-carbon leading-tight mb-4">
+              Arma tu cotización personalizada
+            </h1>
+            <p class="text-base sm:text-lg text-tinta leading-relaxed">
+              Elige lo que necesitas, revisa la vista previa en vivo y envíanos tu solicitud directo por WhatsApp.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Cotizador Interactivo -->
+            <div class="lg:col-span-8">
+              <form id="quoteForm" class="glass-card rounded-[2.25rem] p-6 sm:p-10 space-y-8" novalidate>
+                <!-- Paso 1: ¿Qué necesitas? -->
+                <div>
+                  <div class="flex items-center gap-2.5 mb-3.5">
+                    <span class="w-7 h-7 rounded-full bg-mango text-carbon font-display font-extrabold text-xs flex items-center justify-center">1</span>
+                    <h2 class="font-display font-bold text-lg text-carbon">¿Qué necesitas?</h2>
+                  </div>
+                  <div id="serviceChips" class="flex flex-wrap gap-2.5">
+                    <button type="button" data-service="Sitio Web a Medida" class="service-chip pill-chip is-selected px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/90 border border-carbon/12 text-carbon">
+                      Sitio Web a Medida
+                    </button>
+                    <button type="button" data-service="Sistema o Portal en la Nube" class="service-chip pill-chip px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/90 border border-carbon/12 text-carbon">
+                      Sistema o Portal en la Nube
+                    </button>
+                    <button type="button" data-service="E-commerce / Cotizador" class="service-chip pill-chip px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/90 border border-carbon/12 text-carbon">
+                      E-commerce / Cotizador
+                    </button>
+                    <button type="button" data-service="Identidad Visual / Branding" class="service-chip pill-chip px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/90 border border-carbon/12 text-carbon">
+                      Identidad Visual / Branding
+                    </button>
+                    <button type="button" data-service="Estrategia y Marketing" class="service-chip pill-chip px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/90 border border-carbon/12 text-carbon">
+                      Estrategia y Marketing
+                    </button>
+                    <button type="button" data-service="Academia / Talleres" class="service-chip pill-chip px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/90 border border-carbon/12 text-carbon">
+                      Academia / Talleres
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Paso 2: ¿En qué etapa está tu proyecto? -->
+                <div>
+                  <div class="flex items-center gap-2.5 mb-3.5">
+                    <span class="w-7 h-7 rounded-full bg-chile text-white font-display font-extrabold text-xs flex items-center justify-center">2</span>
+                    <h2 class="font-display font-bold text-lg text-carbon">¿En qué etapa está tu proyecto?</h2>
+                  </div>
+                  <div id="stageChips" class="flex flex-wrap gap-2.5">
+                    <button type="button" data-stage="Tengo una idea inicial" class="stage-chip pill-chip pill-chip-mango is-selected px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/90 border border-carbon/12 text-carbon">
+                      Tengo una idea inicial
+                    </button>
+                    <button type="button" data-stage="Quiero renovar mi marca o web" class="stage-chip pill-chip pill-chip-mango px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/90 border border-carbon/12 text-carbon">
+                      Quiero renovar mi marca o web
+                    </button>
+                    <button type="button" data-stage="Listo para arrancar ya" class="stage-chip pill-chip pill-chip-mango px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/90 border border-carbon/12 text-carbon">
+                      Listo para arrancar ya
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Paso 3: Nombre e idea -->
+                <div>
+                  <div class="flex items-center gap-2.5 mb-3.5">
+                    <span class="w-7 h-7 rounded-full bg-morado text-white font-display font-extrabold text-xs flex items-center justify-center">3</span>
+                    <h2 class="font-display font-bold text-lg text-carbon">Cuéntanos sobre ti</h2>
+                  </div>
+                  <div class="space-y-4">
+                    <div>
+                      <label for="clientName" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Tu nombre</label>
+                      <input
+                        id="clientName"
+                        type="text"
+                        required
+                        placeholder="Ej. Valeria López"
+                        class="w-full px-4 py-3.5 rounded-2xl bg-white/95 border border-carbon/12 text-sm sm:text-base text-carbon placeholder:text-tinta/45 focus:outline-none focus:border-morado focus:ring-2 focus:ring-morado/20 transition-all"
+                      />
+                    </div>
+                    <div>
+                      <label for="clientIdea" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Breve idea o proyecto</label>
+                      <textarea
+                        id="clientIdea"
+                        rows="3"
+                        required
+                        placeholder="Platícanos brevemente qué quieres crear, renovar o cotizar..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-white/95 border border-carbon/12 text-sm sm:text-base text-carbon placeholder:text-tinta/45 focus:outline-none focus:border-morado focus:ring-2 focus:ring-morado/20 transition-all resize-none"
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vista Previa en Vivo estilo Glassmorphism -->
+                <div class="rounded-2xl p-5 bg-white/75 backdrop-blur-md border border-morado/20">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-morado">Vista previa del mensaje</span>
+                    <span class="w-2 h-2 rounded-full bg-hoja"></span>
+                  </div>
+                  <pre id="livePreview" class="text-xs sm:text-sm text-carbon/90 font-sans whitespace-pre-wrap leading-relaxed"></pre>
+                </div>
+
+                <!-- Mensaje inline de validación/estado (cero alert()) -->
+                <div id="formFeedback" class="hidden rounded-2xl px-4 py-3 text-sm font-semibold"></div>
+
+                <!-- Aceptación de Aviso de Privacidad -->
+                <label class="flex items-start gap-3 cursor-pointer select-none">
+                  <input id="privacyConsentCheck" type="checkbox" required class="mt-1 w-4 h-4 rounded accent-morado shrink-0" />
+                  <span class="text-xs text-tinta leading-relaxed">
+                    He leído y acepto el
+                    <a href="#privacidad" data-route="privacidad" class="font-bold text-morado underline hover:text-chile">Aviso de Privacidad</a>
+                    y los
+                    <a href="#terminos" data-route="terminos" class="font-bold text-morado underline hover:text-chile">Términos y Condiciones</a>
+                    de Mango con Chile.
+                  </span>
+                </label>
+
+                <!-- Botón de envío directo a WhatsApp -->
+                <button
+                  type="submit"
+                  class="btn-morado w-full inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-display font-bold text-sm sm:text-base shadow-morado"
+                >
+                  <svg class="w-5 h-5 text-dorado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span>Enviar cotización por WhatsApp</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Canales Oficiales (SOLO WhatsApp, Instagram y Ubicación — SIN correo, SIN TikTok) -->
+            <aside class="lg:col-span-4 space-y-5">
+              <!-- WhatsApp -->
+              <a
+                href="https://wa.me/525546459918"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-lift block rounded-3xl p-6 bg-mango-soft/90 border border-mango/30"
+              >
+                <div class="w-11 h-11 rounded-2xl bg-mango text-carbon flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-tinta">WhatsApp Oficial</span>
+                <p class="font-display font-extrabold text-xl text-carbon mt-1">55 4645 9918</p>
+                <p class="text-xs font-bold text-carbon/75 mt-2">Abrir chat directo &rarr;</p>
+              </a>
+
+              <!-- Instagram -->
+              <a
+                href="https://instagram.com/somosmangoconchile"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-lift block rounded-3xl p-6 bg-morado-soft/95 border border-morado/25"
+              >
+                <div class="w-11 h-11 rounded-2xl bg-morado text-white flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-tinta">Instagram</span>
+                <p class="font-display font-extrabold text-xl text-carbon mt-1">@somosmangoconchile</p>
+                <p class="text-xs font-bold text-morado mt-2">Visitar perfil oficial &rarr;</p>
+              </a>
+
+              <!-- Ubicación -->
+              <div class="rounded-3xl p-6 bg-chile-soft/90 border border-chile/20">
+                <div class="w-11 h-11 rounded-2xl bg-chile text-white flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-tinta">Ubicación</span>
+                <p class="font-display font-extrabold text-xl text-carbon mt-1">Puebla y Cholula, México</p>
+                <p class="text-xs text-tinta mt-2 leading-relaxed">
+                  Atención presencial en zona metropolitana y proyectos digitales para todo México.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VISTA 6: PORTAL DEL CLIENTE & PANEL ADMINISTRATIVO (#portal)
+    ======================================================== -->
+    <section id="view-portal" class="page-view" aria-labelledby="portal-headline">
+      <div class="relative overflow-hidden">
+        <div class="mesh-orb w-[400px] h-[400px] bg-mango/20 -top-20 -right-20"></div>
+        <div class="mesh-orb w-[360px] h-[360px] bg-morado/16 top-24 -left-20" style="animation-delay: -5s;"></div>
+        <div class="mesh-orb w-[320px] h-[320px] bg-dorado/22 bottom-0 right-[20%]" style="animation-delay: -9s;"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 sm:pb-24">
+          <!-- Barra superior de Portal con acceso discreto a Admin -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-bold uppercase tracking-[0.16em] text-carbon mb-4">
+                <span class="w-2 h-2 rounded-full bg-mango"></span>
+                Seguimiento en Tiempo Real
+              </span>
+              <h1 id="portal-headline" class="font-display font-extrabold text-4xl sm:text-5xl text-carbon leading-tight">
+                Portal de Proyectos
+              </h1>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button
+                id="adminToggleBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/85 hover:bg-white border border-carbon/12 text-xs font-bold text-tinta hover:text-carbon transition-all"
+              >
+                <svg class="w-3.5 h-3.5 text-morado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span id="adminToggleLabel">Acceso Admin</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Toast de notificaciones internas del Portal (cero alert()) -->
+          <div id="portalToast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-carbon text-white text-sm font-semibold shadow-2xl flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-mango shrink-0"></span>
+            <span id="portalToastText"></span>
+          </div>
+
+          <!-- ===================================================
+               A) PORTAL DEL CLIENTE (CONSULTA POR CÓDIGO)
+          ==================================================== -->
+          <div id="clientPortalContainer" class="space-y-8">
+            <!-- Tarjeta de Búsqueda por Código -->
+            <div class="glass-card rounded-[2.25rem] p-6 sm:p-9">
+              <div class="max-w-2xl">
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-carbon mb-2">
+                  Consulta el avance y pagos de tu proyecto
+                </h2>
+                <p class="text-sm text-tinta leading-relaxed mb-6">
+                  Ingresa tu código de seguimiento asignado por Mango con Chile para ver el progreso actual, etapas completadas e historial de abonos.
+                </p>
+
+                <form id="trackingSearchForm" class="flex flex-col sm:flex-row gap-3 mb-4" novalidate>
+                  <input
+                    id="trackingCodeInput"
+                    type="text"
+                    placeholder="Ej. MCH-8F4K"
+                    class="flex-1 px-5 py-3.5 rounded-2xl bg-white/95 border border-carbon/12 text-sm sm:text-base font-display font-bold uppercase tracking-wider text-carbon placeholder:text-tinta/40 placeholder:font-normal placeholder:normal-case focus:outline-none focus:border-morado focus:ring-2 focus:ring-morado/20 transition-all"
+                  />
+                  <button
+                    type="submit"
+                    class="btn-morado px-7 py-3.5 rounded-2xl font-display font-bold text-sm sm:text-base shadow-morado shrink-0"
+                  >
+                    Consultar proyecto
+                  </button>
+                </form>
+
+                <p class="text-xs text-tinta">
+                  Ingresa el código único que te enviamos por WhatsApp (formato <strong class="text-carbon">MCH-XXXX</strong>) para ver tu avance en tiempo real.
+                </p>
+
+                <div id="trackingError" class="hidden mt-4 rounded-2xl px-4 py-3 bg-chile-soft text-chile text-sm font-semibold"></div>
+              </div>
+            </div>
+
+            <!-- Dashboard del Cliente (se muestra al encontrar un proyecto) -->
+            <div id="clientDashboard" class="hidden space-y-6">
+              <!-- Encabezado y Progreso -->
+              <div class="glass-card rounded-[2.25rem] p-6 sm:p-9">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-carbon/8">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+                      <span id="clientProjectCodeBadge" class="px-3 py-1 rounded-full bg-carbon text-dorado font-display font-bold text-xs tracking-wider"></span>
+                      <span id="clientProjectCategory" class="px-3 py-1 rounded-full bg-mango-soft text-carbon text-xs font-bold"></span>
+                      <span id="clientProjectStatus" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+                    </div>
+                    <h2 id="clientProjectName" class="font-display font-extrabold text-2xl sm:text-3xl text-carbon"></h2>
+                    <p class="text-sm text-tinta mt-1">
+                      Cliente: <strong id="clientOwnerName" class="text-carbon font-semibold"></strong>
+                      <span class="mx-2 text-carbon/25">|</span>
+                      Entrega estimada: <strong id="clientEstDate" class="text-carbon font-semibold"></strong>
+                    </p>
+                  </div>
+
+                  <a
+                    id="clientWhatsappBtn"
+                    href="https://wa.me/525546459918"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-mango inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full font-display font-bold text-xs sm:text-sm shadow-mango shrink-0"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    <span>Dudas sobre avances o pagos</span>
+                  </a>
+                </div>
+
+                <!-- Barra de progreso animada -->
+                <div class="pt-6">
+                  <div class="flex items-end justify-between gap-4 mb-3">
+                    <div>
+                      <span class="text-xs font-bold uppercase tracking-[0.16em] text-tinta">Progreso general</span>
+                      <p class="text-xs text-tinta mt-0.5">Actualizado directamente por el equipo de Mango con Chile</p>
+                    </div>
+                    <span id="clientProgressPercent" class="font-display font-extrabold text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-mango via-chile to-morado leading-none">
+                      0%
+                    </span>
+                  </div>
+                  <div class="w-full h-5 rounded-full bg-white/90 border border-carbon/10 p-1 overflow-hidden">
+                    <div
+                      id="clientProgressBar"
+                      class="h-full rounded-full bg-gradient-to-r from-mango via-chile to-morado transition-all duration-700 ease-out"
+                      style="width: 0%;"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 Tarjetas Financieras -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="rounded-3xl p-6 bg-white/90 border border-carbon/10 shadow-sm">
+                  <span class="text-xs font-bold uppercase tracking-wider text-tinta">Total del Proyecto</span>
+                  <p id="clientTotalAmount" class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mt-2">$0 MXN</p>
+                  <p class="text-xs text-tinta mt-1.5">Presupuesto acordado</p>
+                </div>
+
+                <div class="rounded-3xl p-6 bg-mango-soft/90 border border-mango/30">
+                  <span class="text-xs font-bold uppercase tracking-wider text-carbon/75">Total Pagado</span>
+                  <p id="clientPaidAmount" class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mt-2">$0 MXN</p>
+                  <p class="text-xs text-carbon/75 mt-1.5">Abonos confirmados</p>
+                </div>
+
+                <div class="rounded-3xl p-6 bg-chile-soft/95 border border-chile/25">
+                  <span class="text-xs font-bold uppercase tracking-wider text-chile">Saldo Pendiente / Por Pagar</span>
+                  <p id="clientPendingAmount" class="font-display font-extrabold text-2xl sm:text-3xl text-chile mt-2">$0 MXN</p>
+                  <p id="clientNextPaymentNote" class="text-xs font-semibold text-carbon/80 mt-1.5"></p>
+                </div>
+              </div>
+
+              <!-- Etapas / Hitos + Historial de Pagos -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Línea de tiempo de Etapas -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7">
+                  <h3 class="font-display font-extrabold text-xl text-carbon mb-5">Etapas del Proyecto</h3>
+                  <div id="clientMilestonesList" class="space-y-4">
+                    <!-- Renderizado dinámico -->
+                  </div>
+                </div>
+
+                <!-- Historial de Pagos -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7">
+                  <div class="flex items-center justify-between gap-2 mb-5">
+                    <h3 class="font-display font-extrabold text-xl text-carbon">Historial de Pagos</h3>
+                    <span class="text-xs font-bold text-tinta">MXN</span>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="border-b border-carbon/10 text-[11px] font-bold uppercase tracking-wider text-tinta">
+                          <th class="py-2.5 pr-3">Fecha</th>
+                          <th class="py-2.5 px-3">Concepto</th>
+                          <th class="py-2.5 px-3 text-right">Monto</th>
+                          <th class="py-2.5 pl-3 text-right">Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody id="clientPaymentsTable" class="divide-y divide-carbon/8 text-sm">
+                        <!-- Renderizado dinámico -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===================================================
+               B) PANEL ADMINISTRATIVO (PROTEGIDO POR PIN)
+          ==================================================== -->
+          <div id="adminPanelContainer" class="hidden space-y-8">
+            <!-- Encabezado Admin -->
+            <div class="glass-card rounded-[2rem] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-morado">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-morado-soft text-morado text-xs font-bold uppercase tracking-wider mb-2">
+                  Panel Administrativo
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-carbon">
+                  Control de Clientes, Avances y Pagos
+                </h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  id="openNewProjectModalBtn"
+                  type="button"
+                  class="btn-mango px-5 py-3 rounded-full font-display font-bold text-xs sm:text-sm shadow-mango inline-flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>Nuevo Proyecto</span>
+                </button>
+                <button
+                  id="adminLogoutBtn"
+                  type="button"
+                  class="px-5 py-3 rounded-full bg-white hover:bg-chile-soft border border-carbon/12 text-xs sm:text-sm font-bold text-carbon transition-colors"
+                >
+                  Salir de Admin
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 KPIs Superiores en Tiempo Real -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="glass-card rounded-3xl p-6 border-t-4 border-t-morado">
+                <span class="text-xs font-bold uppercase tracking-wider text-tinta">Proyectos Activos</span>
+                <p id="kpiActiveCount" class="font-display font-extrabold text-3xl text-carbon mt-2">0</p>
+                <p class="text-xs text-morado font-semibold mt-1">En curso o revisión</p>
+              </div>
+
+              <div class="glass-card rounded-3xl p-6 border-t-4 border-t-carbon">
+                <span class="text-xs font-bold uppercase tracking-wider text-tinta">Total Contratado</span>
+                <p id="kpiTotalContracted" class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mt-2">$0</p>
+                <p class="text-xs text-tinta mt-1">Suma de proyectos MXN</p>
+              </div>
+
+              <div class="glass-card rounded-3xl p-6 border-t-4 border-t-mango">
+                <span class="text-xs font-bold uppercase tracking-wider text-tinta">Total Cobrado</span>
+                <p id="kpiTotalPaid" class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mt-2">$0</p>
+                <p class="text-xs text-hoja font-semibold mt-1">Ingresos confirmados</p>
+              </div>
+
+              <div class="glass-card rounded-3xl p-6 border-t-4 border-t-chile">
+                <span class="text-xs font-bold uppercase tracking-wider text-chile">Total Por Cobrar</span>
+                <p id="kpiTotalPending" class="font-display font-extrabold text-2xl sm:text-3xl text-chile mt-2">$0</p>
+                <p class="text-xs text-tinta mt-1">Saldo pendiente acumulado</p>
+              </div>
+            </div>
+
+            <!-- Lista de Todos los Proyectos -->
+            <div class="glass-card rounded-[2.25rem] p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <h3 class="font-display font-extrabold text-xl text-carbon">Todos los Proyectos</h3>
+                <span id="adminSyncBadge" class="inline-flex items-center gap-2 text-xs font-bold text-tinta">
+                  <span class="w-2 h-2 rounded-full bg-hoja"></span>
+                  <span>Sincronizado en tiempo real</span>
+                </span>
+              </div>
+
+              <div id="adminProjectsList" class="space-y-4">
+                <!-- Renderizado dinámico -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VISTA 7: AVISO DE PRIVACIDAD (#privacidad)
+    ======================================================== -->
+    <section id="view-privacidad" class="page-view" aria-labelledby="privacidad-headline">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 sm:pb-24">
+        <div class="glass-card rounded-[2.25rem] p-7 sm:p-11 space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-morado-soft text-morado text-xs font-bold uppercase tracking-[0.14em] mb-4">
+              Protección de Datos · LFPDPPP
+            </span>
+            <h1 id="privacidad-headline" class="font-display font-extrabold text-3xl sm:text-4xl text-carbon mb-2">
+              Aviso de Privacidad Integral
+            </h1>
+            <p class="text-xs font-semibold text-tinta">Última actualización: Diciembre 2026 · Puebla, Puebla, México</p>
+          </div>
+
+          <div class="space-y-4 text-sm text-tinta leading-relaxed">
+            <div>
+              <h2 class="font-display font-bold text-lg text-carbon mb-1.5">1. Responsable del tratamiento de sus datos</h2>
+              <p><strong class="text-carbon">Mango con Chile</strong> (Agencia de Innovación y Tecnología), con domicilio convencional en Puebla, Puebla, México, y sitio web oficial <strong class="text-carbon">mango-con-chile-sitio-web-oficial.vercel.app</strong>, es responsable del uso, resguardo y protección de los datos personales que nos proporcione, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).</p>
+            </div>
+
+            <div>
+              <h2 class="font-display font-bold text-lg text-carbon mb-1.5">2. Datos personales que recabamos</h2>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="text-carbon">Identificación y contacto:</strong> nombre completo, nombre comercial o empresa, teléfono/WhatsApp y correo electrónico (cuando nos contacta o solicita cotización).</li>
+                <li><strong class="text-carbon">Datos de proyecto y seguimiento:</strong> nombre del proyecto, código de seguimiento, hitos, montos acordados e historial de pagos registrados en el Portal de Clientes.</li>
+                <li><strong class="text-carbon">Datos fiscales (solo si solicita factura CFDI):</strong> RFC, razón social, domicilio fiscal y régimen fiscal.</li>
+                <li><strong class="text-carbon">Datos técnicos:</strong> preferencias de cookies almacenadas localmente en su navegador y métricas agregadas de navegación únicamente si usted autoriza cookies analíticas.</li>
+              </ul>
+              <p class="mt-2"><strong class="text-carbon">No recabamos datos personales sensibles</strong> a través de este sitio web.</p>
+            </div>
+
+            <div>
+              <h2 class="font-display font-bold text-lg text-carbon mb-1.5">3. Finalidades del tratamiento</h2>
+              <p><strong class="text-carbon">Finalidades primarias (necesarias):</strong> elaborar cotizaciones personalizadas, prestar los servicios de desarrollo web, branding o academia contratados, habilitar el acceso al Portal de Seguimiento de Proyectos, emitir recibos de pago o facturas y dar soporte técnico.</p>
+              <p class="mt-1.5"><strong class="text-carbon">Finalidades secundarias (opcionales):</strong> mejorar el rendimiento del sitio web mediante estadísticas anónimas (solo con su consentimiento en el banner de cookies) y enviar información sobre nuevos servicios o talleres.</p>
+            </div>
+
+            <div>
+              <h2 class="font-display font-bold text-lg text-carbon mb-1.5">4. Medidas de seguridad y transferencia de datos</h2>
+              <p>Sus datos no se venden ni comparten con terceros con fines comerciales. La infraestructura de almacenamiento y autenticación opera sobre <strong class="text-carbon">Google Firebase</strong> bajo cifrado HTTPS/TLS, reglas de control de acceso por rol y acceso restringido por código único. Únicamente se transferirán datos cuando sea estrictamente necesario para cumplir obligaciones legales o prestar servicios contratados (ej. registro de dominio o hosting a nombre del cliente).</p>
+            </div>
+
+            <div>
+              <h2 class="font-display font-bold text-lg text-carbon mb-1.5">5. Derechos ARCO y revocación del consentimiento</h2>
+              <p>Usted tiene derecho a <strong class="text-carbon">Acceder, Rectificar, Cancelar u Oponerse (Derechos ARCO)</strong> al tratamiento de sus datos personales, así como revocar su consentimiento en cualquier momento enviando una solicitud al correo oficial <strong class="text-morado">jc.media.mgt@gmail.com</strong> o vía WhatsApp al <strong class="text-carbon">55 4645 9918</strong>, indicando su nombre completo y el derecho que desea ejercer. Responderemos en un plazo máximo de 20 días hábiles.</p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-carbon/10 flex flex-wrap gap-3">
+            <a href="#cookies" data-route="cookies" class="px-5 py-2.5 rounded-full bg-mango-soft text-carbon font-display font-bold text-xs">Ver Política de Cookies</a>
+            <a href="#terminos" data-route="terminos" class="px-5 py-2.5 rounded-full bg-morado-soft text-morado font-display font-bold text-xs">Ver Términos y Condiciones</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VISTA 8: POLÍTICA DE COOKIES (#cookies)
+    ======================================================== -->
+    <section id="view-cookies" class="page-view" aria-labelledby="cookies-headline">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 sm:pb-24">
+        <div class="glass-card rounded-[2.25rem] p-7 sm:p-11 space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-mango-soft text-carbon text-xs font-bold uppercase tracking-[0.14em] mb-4">
+              Transparencia Digital
+            </span>
+            <h1 id="cookies-headline" class="font-display font-extrabold text-3xl sm:text-4xl text-carbon mb-2">
+              Política de Cookies y Almacenamiento Local
+            </h1>
+            <p class="text-xs font-semibold text-tinta">Última actualización: Diciembre 2026</p>
+          </div>
+
+          <div class="space-y-4 text-sm text-tinta leading-relaxed">
+            <p>En <strong class="text-carbon">Mango con Chile</strong> respetamos tu privacidad. Este sitio utiliza el mínimo almacenamiento técnico necesario para funcionar de forma segura, y únicamente activa analítica si tú lo autorizas expresamente.</p>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-carbon/15 text-carbon">
+                    <th class="py-2.5 pr-3 font-bold">Tipo</th>
+                    <th class="py-2.5 px-3 font-bold">Finalidad</th>
+                    <th class="py-2.5 pl-3 font-bold">Estado</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-carbon/10">
+                  <tr>
+                    <td class="py-3 pr-3 font-bold text-carbon">Esenciales / Técnicas</td>
+                    <td class="py-3 px-3">Guardar tu decisión de cookies (<code>mcc_cookie_consent_v1</code>), mantener segura la sesión administrativa en Firebase Auth y proteger el Portal de Proyectos contra intentos repetidos.</td>
+                    <td class="py-3 pl-3"><span class="px-2.5 py-0.5 rounded-full bg-hoja/15 text-hoja font-bold text-xs">Siempre activas</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 font-bold text-carbon">Analíticas (Opcionales)</td>
+                    <td class="py-3 px-3">Medir visitas agregadas y secciones más consultadas mediante Firebase Analytics para mejorar la experiencia del sitio. Nunca venden ni comparten datos con anunciantes.</td>
+                    <td class="py-3 pl-3"><span class="px-2.5 py-0.5 rounded-full bg-mango-soft text-carbon font-bold text-xs">Bajo consentimiento</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>Puedes cambiar o retirar tu consentimiento en cualquier momento desde el botón inferior o borrar cookies desde la configuración de tu navegador.</p>
+          </div>
+
+          <div class="pt-4 border-t border-carbon/10 flex flex-wrap gap-3">
+            <button type="button" class="open-cookie-settings btn-morado px-6 py-3 rounded-full font-display font-bold text-xs sm:text-sm shadow-morado">
+              Configurar mis preferencias de cookies
+            </button>
+            <a href="#privacidad" data-route="privacidad" class="px-5 py-3 rounded-full bg-crema border border-carbon/12 font-display font-bold text-xs sm:text-sm text-carbon">
+              Leer Aviso de Privacidad
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VISTA 9: TÉRMINOS Y CONDICIONES (#terminos)
+    ======================================================== -->
+    <section id="view-terminos" class="page-view" aria-labelledby="terminos-headline">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 sm:pb-24">
+        <div class="glass-card rounded-[2.25rem] p-7 sm:p-11 space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-chile-soft text-chile text-xs font-bold uppercase tracking-[0.14em] mb-4">
+              Lineamientos Oficiales · Edición 2026
+            </span>
+            <h1 id="terminos-headline" class="font-display font-extrabold text-3xl sm:text-4xl text-carbon mb-2">
+              Términos y Condiciones de Servicio
+            </h1>
+            <p class="text-xs font-semibold text-tinta">Mango con Chile · Puebla, Puebla, México</p>
+          </div>
+
+          <div class="space-y-4 text-sm text-tinta leading-relaxed">
+            <p><strong class="text-carbon">1. Aceptación y continuidad:</strong> Al navegar este sitio o cubrir el anticipo de un proyecto y dar continuidad mediante el envío de materiales o seguimiento, el cliente acepta estos Términos y Condiciones.</p>
+            <p><strong class="text-carbon">2. Alcance y cotizaciones:</strong> Todo proyecto se apega estrictamente a los entregables aprobados en su cotización (vigencia de 15 días naturales). Funcionalidades o secciones adicionales se cotizan por separado.</p>
+            <p><strong class="text-carbon">3. Plazo de ejecución y entrega de medios:</strong> Los proyectos web están destinados para concluirse en un plazo máximo de <strong class="text-carbon">1 mes y medio (45 días naturales)</strong> a partir de recibir el anticipo y los insumos del cliente (logotipo, textos, catálogo, fotos, accesos y avisos legales). Si por demora en la entrega de materiales se excede dicho plazo, el proyecto entra en pausa administrativa y aplica un cargo de reactivación y reprogramación de <strong class="text-carbon">$2,000.00 MXN</strong>. Tras 90 días naturales en pausa sin respuesta, el proyecto se cierra definitivamente sin reembolso.</p>
+            <p><strong class="text-carbon">4. Pagos, recibos e impuestos:</strong> Se requiere 50% de anticipo para iniciar y reservar agenda, y 50% de liquidación previo a la publicación definitiva en dominio oficial o entrega de accesos/editables. Precios en MXN; en caso de requerir factura fiscal (CFDI) se adiciona el 16% de IVA solicitándola en el mismo mes del pago.</p>
+            <p><strong class="text-carbon">5. Revisiones y aprobación tácita:</strong> Se incluye una (1) ronda de ajustes menores sobre el alcance aprobado. El cliente cuenta con 5 días hábiles para enviar observaciones consolidadas; de no responder, la entrega se considera aprobada.</p>
+            <p><strong class="text-carbon">6. Propiedad intelectual y derechos de contenido:</strong> Al liquidar el 100%, el cliente adquiere los derechos de uso comercial de los entregables finales. El cliente garantiza contar con los derechos de los textos, imágenes y logotipos que proporcione. Mango con Chile podrá mostrar el trabajo terminado en su portafolio salvo pacto de confidencialidad.</p>
+            <p><strong class="text-carbon">7. Hosting, dominio y servicios de terceros:</strong> Cuando la cotización incluya hosting y dominio estándar (.com/.mx), su vigencia inicial es de 12 meses. Renovaciones anuales y fallas de plataformas externas (hosting, Vercel, Meta/WhatsApp, pasarelas de pago) son ajenas a la agencia.</p>
+            <p><strong class="text-carbon">8. Garantía técnica y mantenimiento:</strong> Se otorga garantía técnica de 15 días naturales sobre errores atribuibles al desarrollo inicial (se anula si terceros modifican código o servidor). El mantenimiento continuo y soporte posterior se contratan por separado.</p>
+            <p><strong class="text-carbon">9. Cancelaciones y jurisdicción:</strong> El anticipo del 50% no es reembolsable por concepto de reserva de agenda y planeación. Para cualquier controversia, las partes procurarán primero solución amistosa vía <strong class="text-morado">jc.media.mgt@gmail.com</strong> y, en su defecto, se someten a las leyes y tribunales competentes de Puebla, Puebla, México.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VISTA 10: PÁGINA 404 PERSONALIZADA (#404)
+    ======================================================== -->
+    <section id="view-404" class="page-view" aria-labelledby="error404-headline">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-24 text-center">
+        <div class="glass-card rounded-[2.5rem] p-10 sm:p-14">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-chile-soft text-chile text-xs font-bold uppercase tracking-[0.16em] mb-5">
+            Error 404 · Página no encontrada
+          </div>
+          <p class="font-display font-extrabold text-7xl sm:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-mango via-chile to-morado leading-none mb-4">
+            404
+          </p>
+          <h1 id="error404-headline" class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mb-3">
+            Ups, esta ruta se nos perdió entre el mango y el chile
+          </h1>
+          <p class="text-sm sm:text-base text-tinta max-w-md mx-auto mb-8">
+            La sección que buscas no existe o fue movida. Puedes regresar al inicio o consultar el avance de tu proyecto en nuestro portal.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-3">
+            <a href="#inicio" data-route="inicio" class="btn-morado px-7 py-3.5 rounded-full font-display font-bold text-sm shadow-morado">
+              Volver al Inicio
+            </a>
+            <a href="#portal" data-route="portal" class="btn-mango px-7 py-3.5 rounded-full font-display font-bold text-sm shadow-mango">
+              Ir a Mi Proyecto
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER CON LOGOTIPO EN NEGATIVO (BLANCO PURO SOBRE CARBÓN)
+  ========================================================== -->
+  <footer class="bg-carbon text-white pt-14 pb-10 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <!-- Logotipo Negativo SVG -->
+        <div class="md:col-span-5">
+          <a href="#inicio" data-route="inicio" class="inline-block mb-4 focus:outline-none">
+            <svg viewBox="0 0 640 272" class="w-44 h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo negativo Mango con Chile">
+              <text x="320" y="118" text-anchor="middle" fill="#FFFFFF" font-family="'Outfit', sans-serif" font-weight="800" font-size="134" letter-spacing="2">MANGO</text>
+              <text x="104" y="198" text-anchor="middle" fill="#FFFFFF" font-family="'Outfit', sans-serif" font-weight="800" font-size="54" letter-spacing="1.5">CON</text>
+              <rect x="42" y="212" width="124" height="10" rx="5" fill="#FFFFFF" />
+              <text x="274" y="234" text-anchor="middle" fill="#FFFFFF" font-family="'Outfit', sans-serif" font-weight="800" font-size="118" letter-spacing="2">CH</text>
+              <g transform="translate(362, 120)">
+                <path d="M27 24C30 13 38 6 47 4C48.4 3.7 49.8 5 49.2 6.4C46 13.2 38.5 17 34 25.8" fill="#FFFFFF" fill-opacity="0.75" />
+                <path d="M17.5 30C11.5 45 11.5 70 19.5 94C25 110 33.5 123 45 133C46.6 134.4 48.8 132.5 47.8 130.6C41.2 117.5 37 102.5 37.5 83C38 63 42.8 44 38 30C33 26.2 22.5 26.2 17.5 30Z" fill="#FFFFFF" />
+              </g>
+              <text x="502" y="234" text-anchor="middle" fill="#FFFFFF" font-family="'Outfit', sans-serif" font-weight="800" font-size="118" letter-spacing="2">LE</text>
+            </svg>
+          </a>
+          <p class="text-sm text-white/70 max-w-xs leading-relaxed">
+            Agencia de Innovación y Tecnología en Puebla y Cholula, México.
+          </p>
+        </div>
+
+        <!-- Enlaces -->
+        <div class="md:col-span-3">
+          <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-dorado mb-4">Secciones</h3>
+          <ul class="space-y-2.5 text-sm text-white/80">
+            <li><a href="#inicio" data-route="inicio" class="hover:text-dorado transition-colors">Inicio</a></li>
+            <li><a href="#servicios" data-route="servicios" class="hover:text-dorado transition-colors">Servicios</a></li>
+            <li><a href="#portafolio" data-route="portafolio" class="hover:text-dorado transition-colors">Portafolio</a></li>
+            <li><a href="#academia" data-route="academia" class="hover:text-dorado transition-colors">Academia</a></li>
+            <li><a href="#contacto" data-route="contacto" class="hover:text-dorado transition-colors">Contacto</a></li>
+            <li><a href="#portal" data-route="portal" class="hover:text-dorado transition-colors">Mi Proyecto</a></li>
+          </ul>
+        </div>
+
+        <!-- Canales oficiales (SOLO WhatsApp e Instagram) -->
+        <div class="md:col-span-4">
+          <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-dorado mb-4">Canales Oficiales</h3>
+          <ul class="space-y-3 text-sm text-white/80">
+            <li>
+              <a href="https://wa.me/525546459918" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:text-mango transition-colors">
+                <svg class="w-4 h-4 text-mango" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>WhatsApp · 55 4645 9918</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/somosmangoconchile" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:text-dorado transition-colors">
+                <svg class="w-4 h-4 text-dorado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Instagram · @somosmangoconchile</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>&copy; 2026 Mango con Chile — Agencia de Innovación y Tecnología.</p>
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <a href="#privacidad" data-route="privacidad" class="hover:text-dorado transition-colors">Aviso de Privacidad</a>
+          <a href="#cookies" data-route="cookies" class="hover:text-dorado transition-colors">Política de Cookies</a>
+          <a href="#terminos" data-route="terminos" class="hover:text-dorado transition-colors">Términos y Condiciones</a>
+          <button type="button" class="open-cookie-settings hover:text-mango transition-colors underline">Configurar cookies</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL GLASSMORPHISM DE CASO DE ESTUDIO (PORTAFOLIO)
+  ========================================================== -->
+  <div id="caseModal" class="modal-closed fixed inset-0 z-50 bg-carbon/40 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="caseModalCard" class="glass-modal rounded-[2rem] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-9 relative">
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="absolute top-5 right-5 w-10 h-10 rounded-full bg-mango-soft hover:bg-mango text-carbon flex items-center justify-center transition-colors z-10"
+        aria-label="Cerrar caso de estudio"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div id="modalContent">
+        <!-- Renderizado dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALES DEL PANEL ADMINISTRATIVO (AUTH, NUEVO, GESTIONAR, BORRAR)
+  ========================================================== -->
+  <!-- 1. Modal Login Firebase Auth Admin -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-carbon/45 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="glass-modal rounded-[2rem] max-w-md w-full p-7 sm:p-8 relative">
+      <button id="closeAdminLoginBtn" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mango-soft text-carbon flex items-center justify-center" aria-label="Cerrar">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-morado-soft text-morado text-xs font-bold uppercase tracking-wider mb-3">
+        Solo Administración
+      </span>
+      <h2 id="adminLoginTitle" class="font-display font-extrabold text-2xl text-carbon mb-2">
+        Acceso al Panel Admin
+      </h2>
+      <p class="text-sm text-tinta mb-5">
+        Inicia sesión con tu cuenta de administrador de Firebase para gestionar proyectos, avances y pagos.
+      </p>
+
+      <form id="adminLoginForm" class="space-y-4" novalidate>
+        <div>
+          <label for="adminEmailInput" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Correo electrónico</label>
+          <input
+            id="adminEmailInput"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="admin@mangoconchile.mx"
+            class="w-full px-4 py-3.5 rounded-2xl bg-white border border-carbon/15 text-sm text-carbon focus:outline-none focus:border-morado focus:ring-2 focus:ring-morado/20"
+          />
+        </div>
+
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Contraseña</label>
+          <input
+            id="adminPasswordInput"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full px-4 py-3.5 rounded-2xl bg-white border border-carbon/15 text-sm text-carbon focus:outline-none focus:border-morado focus:ring-2 focus:ring-morado/20"
+          />
+        </div>
+
+        <div id="adminLoginError" class="hidden rounded-xl px-3.5 py-2.5 bg-chile-soft text-chile text-xs font-bold"></div>
+
+        <button id="adminLoginSubmitBtn" type="submit" class="btn-morado w-full py-3.5 rounded-full font-display font-bold text-sm shadow-morado">
+          Iniciar sesión
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Modal Crear Nuevo Proyecto -->
+  <div id="newProjectModal" class="hidden fixed inset-0 z-50 bg-carbon/45 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="newProjectTitle">
+    <div class="glass-modal rounded-[2rem] max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button id="closeNewProjectBtn" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mango-soft text-carbon flex items-center justify-center" aria-label="Cerrar">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <h2 id="newProjectTitle" class="font-display font-extrabold text-2xl text-carbon mb-5">
+        Registrar Nuevo Proyecto
+      </h2>
+
+      <form id="newProjectForm" class="space-y-4" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="npClientName" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Nombre del Cliente</label>
+            <input id="npClientName" type="text" required placeholder="Ej. Cafetería Brisa" class="w-full px-4 py-3 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado" />
+          </div>
+          <div>
+            <label for="npCode" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Código de Seguimiento</label>
+            <input id="npCode" type="text" required class="w-full px-4 py-3 rounded-xl bg-white border border-carbon/12 text-sm font-display font-bold uppercase text-carbon focus:outline-none focus:border-morado" />
+          </div>
+        </div>
+
+        <div>
+          <label for="npProjectName" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Nombre del Proyecto</label>
+          <input id="npProjectName" type="text" required placeholder="Ej. Tienda Online y Catálogo" class="w-full px-4 py-3 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="npService" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Servicio / Categoría</label>
+            <select id="npService" class="w-full px-4 py-3 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado">
+              <option value="Desarrollo Web">Desarrollo Web</option>
+              <option value="Sistema en la Nube">Sistema en la Nube</option>
+              <option value="E-commerce">E-commerce</option>
+              <option value="Branding & Marketing">Branding &amp; Marketing</option>
+              <option value="Academia / Taller">Academia / Taller</option>
+            </select>
+          </div>
+          <div>
+            <label for="npTotal" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Monto Total (MXN)</label>
+            <input id="npTotal" type="number" min="0" step="any" required placeholder="15000" class="w-full px-4 py-3 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="npStatus" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Estado Inicial</label>
+            <select id="npStatus" class="w-full px-4 py-3 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado">
+              <option value="En Diseño">En Diseño</option>
+              <option value="En Desarrollo">En Desarrollo</option>
+              <option value="En Revisión">En Revisión</option>
+              <option value="Completado">Completado</option>
+            </select>
+          </div>
+          <div>
+            <label for="npEstDate" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Fecha Estimada de Entrega</label>
+            <input id="npEstDate" type="date" required class="w-full px-4 py-3 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado" />
+          </div>
+        </div>
+
+        <div>
+          <label for="npNote" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Nota de próximo pago (visible al cliente)</label>
+          <input id="npNote" type="text" placeholder="Ej. Anticipo del 50% al iniciar diseño" class="w-full px-4 py-3 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado" />
+        </div>
+
+        <div id="npError" class="hidden rounded-xl px-4 py-2.5 bg-chile-soft text-chile text-xs font-bold"></div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="submit" class="btn-morado flex-1 py-3.5 rounded-full font-display font-bold text-sm shadow-morado">
+            Guardar Proyecto
+          </button>
+          <button type="button" id="cancelNewProjectBtn" class="px-6 py-3.5 rounded-full bg-crema border border-carbon/12 font-display font-bold text-sm text-carbon">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Modal Gestionar Proyecto Individual -->
+  <div id="manageProjectModal" class="hidden fixed inset-0 z-50 bg-carbon/45 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="manageProjectTitle">
+    <div class="glass-modal rounded-[2rem] max-w-3xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button id="closeManageModalBtn" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mango-soft text-carbon flex items-center justify-center" aria-label="Cerrar">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="mb-6 pr-10">
+        <span id="mpCodeBadge" class="inline-block px-3 py-1 rounded-full bg-carbon text-dorado font-display font-bold text-xs tracking-wider mb-2"></span>
+        <h2 id="manageProjectTitle" class="font-display font-extrabold text-2xl text-carbon"></h2>
+        <p id="mpClientSubtitle" class="text-sm text-tinta"></p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Progreso, Estado y Nota -->
+        <div class="rounded-2xl p-5 bg-white/85 border border-carbon/10 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="mpProgressSlider" class="text-xs font-bold uppercase tracking-wider text-tinta">Avance del Proyecto</label>
+                <span id="mpProgressValue" class="font-display font-extrabold text-lg text-morado">0%</span>
+              </div>
+              <input id="mpProgressSlider" type="range" min="0" max="100" step="5" class="w-full accent-morado cursor-pointer" />
+            </div>
+            <div>
+              <label for="mpStatusSelect" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Estado</label>
+              <select id="mpStatusSelect" class="w-full px-4 py-2.5 rounded-xl bg-crema border border-carbon/12 text-sm font-semibold text-carbon focus:outline-none focus:border-morado">
+                <option value="En Diseño">En Diseño</option>
+                <option value="En Desarrollo">En Desarrollo</option>
+                <option value="En Revisión">En Revisión</option>
+                <option value="Completado">Completado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mpNextNoteInput" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Nota de próximo pago / comentario</label>
+              <input id="mpNextNoteInput" type="text" class="w-full px-4 py-2.5 rounded-xl bg-crema border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado" />
+            </div>
+            <div>
+              <label for="mpEstDateInput" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-1.5">Fecha estimada</label>
+              <input id="mpEstDateInput" type="date" class="w-full px-4 py-2.5 rounded-xl bg-crema border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado" />
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="saveProjectMetaBtn" type="button" class="btn-morado px-5 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm">
+              Guardar cambios de avance
+            </button>
+          </div>
+        </div>
+
+        <!-- Gestor de Etapas / Hitos -->
+        <div class="rounded-2xl p-5 bg-mango-soft/65 border border-mango/25 space-y-4">
+          <h3 class="font-display font-extrabold text-lg text-carbon">Etapas / Hitos</h3>
+          <div id="mpMilestonesList" class="space-y-2.5"></div>
+          <form id="addMilestoneForm" class="flex gap-2.5 pt-2">
+            <input id="newMilestoneInput" type="text" placeholder="Agregar nueva etapa..." class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-mango" />
+            <button type="submit" class="btn-mango px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm shrink-0">
+              Agregar
+            </button>
+          </form>
+        </div>
+
+        <!-- Gestor de Pagos -->
+        <div class="rounded-2xl p-5 bg-morado-soft/65 border border-morado/20 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-extrabold text-lg text-carbon">Pagos y Abonos</h3>
+            <div class="flex flex-wrap gap-3 text-xs font-bold">
+              <span class="px-3 py-1 rounded-full bg-white text-carbon">Total: <span id="mpTotalLabel">$0</span></span>
+              <span class="px-3 py-1 rounded-full bg-mango-soft text-carbon">Pagado: <span id="mpPaidLabel">$0</span></span>
+              <span class="px-3 py-1 rounded-full bg-chile-soft text-chile">Pendiente: <span id="mpPendingLabel">$0</span></span>
+            </div>
+          </div>
+
+          <div id="mpPaymentsList" class="space-y-2"></div>
+
+          <form id="addPaymentForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2">
+            <input id="payConceptInput" type="text" required placeholder="Concepto (ej. 2do Abono)" class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado" />
+            <input id="payAmountInput" type="number" min="0.01" step="any" required placeholder="Monto MXN" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-white border border-carbon/12 text-sm text-carbon focus:outline-none focus:border-morado" />
+            <input id="payDateInput" type="date" required class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-white border border-carbon/12 text-xs text-carbon focus:outline-none focus:border-morado" />
+            <button type="submit" class="sm:col-span-2 btn-morado py-2.5 px-3 rounded-xl font-display font-bold text-xs">
+              Registrar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Modal Confirmar Eliminación (sin confirm()) -->
+  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-carbon/50 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="glass-modal rounded-3xl max-w-sm w-full p-6 text-center">
+      <h3 class="font-display font-extrabold text-xl text-carbon mb-2">¿Eliminar proyecto?</h3>
+      <p id="deleteConfirmText" class="text-sm text-tinta mb-6"></p>
+      <div class="flex gap-3">
+        <button id="confirmDeleteProjectBtn" type="button" class="btn-chile flex-1 py-3 rounded-full font-display font-bold text-sm">
+          Sí, eliminar
+        </button>
+        <button id="cancelDeleteProjectBtn" type="button" class="flex-1 py-3 rounded-full bg-crema border border-carbon/12 font-display font-bold text-sm text-carbon">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       BANNER DE COOKIES + MODAL DE CONFIGURACIÓN
+  ========================================================== -->
+  <div id="cookieBanner" class="hidden fixed bottom-4 inset-x-4 z-50 max-w-4xl mx-auto">
+    <div class="glass-modal rounded-3xl p-5 sm:p-6 border border-morado/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="text-xs sm:text-sm text-tinta leading-relaxed">
+        <p class="font-display font-extrabold text-sm sm:text-base text-carbon mb-1">Tu privacidad importa en Mango con Chile</p>
+        Usamos almacenamiento esencial para que el Portal de Proyectos funcione con seguridad y, solo si aceptas, cookies analíticas para mejorar el sitio. Consulta nuestro
+        <a href="#privacidad" data-route="privacidad" class="font-bold text-morado underline">Aviso de Privacidad</a> y
+        <a href="#cookies" data-route="cookies" class="font-bold text-morado underline">Política de Cookies</a>.
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="cookieOnlyEssentialBtn" type="button" class="px-4 py-2.5 rounded-full bg-crema hover:bg-white border border-carbon/15 text-xs font-bold text-carbon transition-colors">
+          Solo esenciales
+        </button>
+        <button id="cookieConfigureBtn" type="button" class="open-cookie-settings px-4 py-2.5 rounded-full bg-mango-soft hover:bg-mango/30 text-xs font-bold text-carbon transition-colors">
+          Configurar
+        </button>
+        <button id="cookieAcceptAllBtn" type="button" class="btn-morado px-5 py-2.5 rounded-full font-display font-bold text-xs shadow-morado">
+          Aceptar todas
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cookieModal" class="hidden fixed inset-0 z-50 bg-carbon/45 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
+    <div class="glass-modal rounded-[2rem] max-w-md w-full p-6 sm:p-7 relative space-y-5">
+      <button id="closeCookieModalBtn" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-mango-soft text-carbon flex items-center justify-center" aria-label="Cerrar">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-morado-soft text-morado text-xs font-bold uppercase tracking-wider mb-2">Privacidad</span>
+        <h2 id="cookieModalTitle" class="font-display font-extrabold text-xl text-carbon">Preferencias de Cookies</h2>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="rounded-2xl p-4 bg-white/90 border border-carbon/10 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-carbon">Esenciales y seguridad</p>
+            <p class="text-xs text-tinta">Necesarias para la navegación, portal y control de acceso.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-hoja/15 text-hoja text-[11px] font-bold shrink-0">Activas</span>
+        </div>
+        <label class="rounded-2xl p-4 bg-white/90 border border-carbon/10 flex items-center justify-between gap-3 cursor-pointer">
+          <div>
+            <p class="font-bold text-carbon">Analíticas (Firebase Analytics)</p>
+            <p class="text-xs text-tinta">Nos ayuda a conocer qué secciones son más útiles.</p>
+          </div>
+          <input id="cookieAnalyticsToggle" type="checkbox" class="w-5 h-5 accent-morado shrink-0" />
+        </label>
+      </div>
+      <div class="flex gap-2.5">
+        <button id="saveCookiePrefsBtn" type="button" class="btn-morado flex-1 py-3 rounded-full font-display font-bold text-xs sm:text-sm">
+          Guardar preferencias
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts modulares en raíz (sin carpetas) -->
+  <script src="projects.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="portal.js" defer></script>
+</body>
+</html>
